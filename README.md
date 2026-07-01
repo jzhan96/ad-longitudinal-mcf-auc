@@ -7,7 +7,7 @@ Built around the **Mean Cumulative Function (MCF)** and its **time-varying AUC**
 with subject-level bootstrap confidence intervals throughout.
 
 > **Note on data**: the cohort data behind this analysis (ACS, AIBL, BIOCARD, WRAP,
-> plus the broader PAC dataset) is private and cannot be shared. Everything in this
+> and BLSA) is private and cannot be shared. Everything in this
 > repository runs end-to-end on **simulated data** (`data/`) with the same column
 > structure as the real data, so the full pipeline is reproducible without it. The
 > original (non-runnable) data-cleaning logic is kept in `data_cleaning/` as a
@@ -112,7 +112,7 @@ produces sensible, internally consistent output, not a clinical finding.
   excludes 0) — a ~9–10 year window where carriers show measurably faster disease
   burden accumulation. The three red points below mark exactly those months.
 
-> *Note: the two curves cross after ~175 months in this simulated dataset. This
+> *Note: the two curves cross after ~180 months in this simulated dataset. This
 > reflects random noise rather than a true biological reversal — the 95% bootstrap
 > CIs overlap completely beyond month 120, consistent with the significance window
 > above ending there.*
@@ -120,8 +120,8 @@ produces sensible, internally consistent output, not a clinical finding.
 ![PAC line: MCF difference, with significant months marked in red](plots/diff_apoe4.png)
 
 - That significance doesn't persist to the end of follow-up (204 months): the CI
-  for the AUC difference at 204 months is [-24.7, 74.5] (point estimate: 192.9 vs.
-  167.1), consistent with widening uncertainty as the risk set shrinks at long
+  for the AUC difference at 204 months is [-25.3, 76.9] (point estimate: 192.7 vs.
+  167.0), consistent with widening uncertainty as the risk set shrinks at long
   follow-up — not a contradiction of the earlier finding, just lower power there.
 
 **CDR-change line** (118 APOE4 carriers, 282 non-carriers):
@@ -184,7 +184,7 @@ MCI/Dementia evolves as more follow-up accumulates.
 | MCF estimator | Nelson–Aalen (`reda::mcf`) | Nelson–Aalen (`reda::mcf`) |
 | Time grid matching | rounded to 1 decimal | rounded to 1 decimal |
 | Bootstrap | 5,000 subject-level resamples, 95% percentile CI | 5,000 subject-level resamples, 95% percentile CI |
-| APOE4 stratification | two independent stratified bootstraps | one bootstrap over the full cohort, split by APOE4 per resample |
+| APOE4 stratification | one bootstrap over the full cohort, split by APOE4 per resample (paired draws for valid difference CI) | one bootstrap over the full cohort, split by APOE4 per resample |
 
 ## Tech stack
 
